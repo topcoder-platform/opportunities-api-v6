@@ -15,5 +15,8 @@
   "branch": "develop",
   "images": {
     "opportunities-api-v6": "opportunities-api-v6"
+  },
+  "imageUsers": {
+    "opportunities-api-v6": "node"
   }
 }
