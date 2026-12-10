@@ -232,3 +232,7 @@ See the [core migration guide](https://github.com/topcoder-platform/tc-core-libr
 for the API mapping, compatibility requirements, and rollout scope.
 
 This worker currently has no JWT verification or bus API publishing path; the shared dependency is pinned for consistency.
+
+## Production technical and security runbook
+
+[Service overview and runbook contents](docs/runbook-01-service-overview.md)
