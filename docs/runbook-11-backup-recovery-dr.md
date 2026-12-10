@@ -23,12 +23,23 @@ aws rds describe-db-snapshots --db-instance-identifier "$DB_INSTANCE" \
 
 For a regional outage, the incident commander and data owners must verify recoverable copies, keys, identity settings and dependencies in the proposed recovery region before directing traffic there. Regional failover capability and achieved recovery times require a recorded exercise.
 
-## Audit evidence outstanding
+## Proposed recovery objectives
 
-An approved recovery time objective (RTO), recovery point objective (RPO), retention settings and a dated restore exercise are needed to assess this procedure. Link the service owner’s approved objectives and the latest recovery receipt in the restricted audit record. An image deployment or passing health check alone cannot establish data recoverability.
+**RTO 4 hours.** The service derives results from owner-managed sources. Its effective RPO is the least current input required by the query. For the exercise, target source recovery points within 15 minutes of the agreed cutoff and record the actual timestamp for every participating source.
+
+These are engineering targets for owner review. A timed exercise is required to establish achieved recovery.
+
+## Evidence reviewed
+
+Read-only production inventory at 05:43 UTC on 10 December 2026. The shared production PostgreSQL writer reported encryption enabled, 7 days of automated backup retention, 9 available automated snapshots and a latest restorable time of 05:38 UTC on 10 December 2026. For this service, bind each RDS connection to its owning writer before applying that evidence. Other databases, objects and external side effects require separate recovery evidence.
+
+## Restore exercise and acceptance
+
+Record the exercise date, cutoff, selected recovery point, elapsed recovery time, measured data loss, validation result and service-owner decision. The reviewed records did not establish a completed service-level restore exercise or an approved RTO or RPO. Retain the restore transcript and approval in the restricted audit case.
 
 ## References and evidence
 
 - [src/database/database-clients.service.ts](../src/database/database-clients.service.ts) · [src/opportunities/opportunities-summary.service.ts](../src/opportunities/opportunities-summary.service.ts)
 - [Deployment and rollback](runbook-10-deployment-rollback.md)
 - [Restricted infrastructure evidence](https://github.com/topcoder-platform/v6-services-iac/blob/dee28e8a34b08f5c049c863f49560f96f01b7ae7/services/opportunities-api-v6/deploy/prod-baseline.json)
+- [Restricted RDS backup inventory](https://us-east-1.console.aws.amazon.com/rds/home?region=us-east-1#snapshots-list:)
