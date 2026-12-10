@@ -1,5 +1,11 @@
 # opportunities-api-v6 — Data flow and classification
 
+## Personally identifiable information (PII)
+
+**Request metadata.** The public summary uses the client IP address for per-client rate limiting. Treat that network identifier as PII when it can be linked to a person, including in any request trace retained for troubleshooting. [trust-proxy.config.ts](../src/config/trust-proxy.config.ts) · [app.module.ts](../src/app.module.ts) · [README.md](../README.md)
+
+**Published output.** Eligibility queries filter domain records and return aggregate counts or prize totals. The public summary and its cache contain aggregate cells. Keep per-client request identifiers out of those cells and out of shared incident examples. [opportunities-summary.service.ts](../src/opportunities/opportunities-summary.service.ts)
+
 ## Data in motion
 
 On a cache miss, coalesce concurrent callers onto one bounded query set. Apply each domain's public-visibility predicates before calculating summary cells. Cache a complete successful result. A failed read or overall deadline produces 503 and releases the in-flight slot. A partial result would misrepresent availability.
